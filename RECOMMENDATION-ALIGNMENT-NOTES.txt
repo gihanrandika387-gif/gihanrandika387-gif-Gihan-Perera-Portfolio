@@ -1,0 +1,1 @@
+Recommendation cards are aligned in equal-height rows at desktop widths. The ninth card is centered, while mobile screens keep one full-width card per row. All nine recommendations remain visible in full.

@@ -132,7 +132,7 @@
 .recommendations-heading p{color:var(--muted);line-height:1.7;margin:0}
 .recommendations-count{display:flex;flex-direction:column;align-items:end;flex-shrink:0;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 .recommendations-count strong{font:700 56px/1 var(--font-head);color:var(--ink)}
-.recommendations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.recommendations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .recommendation-card{min-width:0;border:1px solid var(--line);border-radius:16px;padding:26px;background:linear-gradient(155deg,var(--panel2),var(--panel) 72%);transition:border-color .2s,transform .2s}
 .recommendation-card:hover{border-color:#68506b;transform:translateY(-2px)}
 .recommendation-person{display:flex;gap:14px;align-items:start}
@@ -150,6 +150,26 @@
 .recommendations-link:hover{background:var(--panel2)}
 @media(max-width:820px){.recommendations-grid{grid-template-columns:1fr}.recommendations-section{padding-block:65px}.recommendations-heading{align-items:start}.recommendations-count strong{font-size:42px}}
 @media(max-width:520px){.recommendations-heading{flex-direction:column}.recommendations-count{align-items:start}.recommendation-card{padding:20px}.recommendation-person h3{font-size:16px}}
+
+/* Aligned recommendation rows: paired cards share the same bottom edge. */
+.recommendations-grid > .recommendation-card{height:100%;box-sizing:border-box}
+.recommendation-person > div{min-width:0}
+/* With nine recommendations, keep the final card centered on larger screens. */
+@media(min-width:821px){
+  .recommendations-grid > .recommendation-card:last-child:nth-child(odd){
+    grid-column:1 / -1;
+    width:calc((100% - 18px) / 2);
+    justify-self:center;
+  }
+}
+/* Smaller screens retain a readable, full-width single-column layout. */
+@media(max-width:820px){
+  .recommendations-grid > .recommendation-card:last-child:nth-child(odd){
+    grid-column:auto;
+    width:auto;
+    justify-self:stretch;
+  }
+}
 
 /* Display every recommendation in full, without any truncation */
 .recommendation-quote,.recommendation-card.is-expanded .recommendation-quote{display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset;}
