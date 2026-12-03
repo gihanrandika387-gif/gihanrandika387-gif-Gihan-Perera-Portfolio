@@ -403,6 +403,21 @@ html, body { max-width:100%; overflow-x: hidden; }
 @media(max-width:1080px){.hero-footer{grid-template-columns:1fr;gap:18px;margin-top:0}.hero-badges{grid-row:1;padding-top:0}.hero-card{padding-bottom:22px;}.hero-card .hero-footer .scroll-cue{padding-bottom:0;}}
 @media(max-width:480px){.hero-badge-link{width:64px;height:64px}.hero-badge-list{gap:9px}}
 </style>
+<style id="credential-alignment-fix">
+/* Equal image panels, independent of the intrinsic image dimensions. */
+#certifications .credential-visual{box-sizing:border-box;position:relative;flex:0 0 auto;width:100%;aspect-ratio:4/3;min-width:0;min-height:0;padding:0;overflow:hidden;background:#fff}
+#certifications .credential-visual img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:100%;max-height:100%;padding:clamp(10px,2vw,20px);object-fit:contain;object-position:center;display:block}
+#certifications .credential-visual--badge img{padding:clamp(12px,2.4vw,26px)}
+#certifications .credential-card{min-width:0;display:grid;grid-template-rows:auto 1fr}
+#certifications .credential-body{min-width:0;display:flex;flex-direction:column;gap:12px}
+#certifications .credential-actions{margin-top:auto}
+#certifications .google-issuer{margin-bottom:4px}
+.hero-badge-list{gap:14px;align-items:center}
+.hero-badge-link{box-sizing:border-box;width:112px;height:112px;padding:7px;background:#fff;border:1px solid #ffffff44;border-radius:14px;flex:none}
+.hero-badge-link img{width:100%;height:100%;object-fit:contain;border-radius:0;max-width:100%;max-height:100%}
+@media(min-width:761px){#certifications .credential-body h3{min-height:2.4em}#certifications .google-issuer{min-height:34px}#certifications .credential-body .eyebrow{min-height:1.3em}}
+@media(max-width:480px){.hero-badge-link{width:90px;height:90px;padding:5px}.hero-badge-list{gap:10px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
